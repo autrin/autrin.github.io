@@ -683,6 +683,9 @@ section {
 
 .footer-links {
     display: flex;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1.75rem;
 }
 
@@ -810,4 +813,37 @@ section {
     border: 1px solid var(--border-color);
     border-radius: 6px;
     margin-bottom: 1rem;
+}
+
+.work-group {
+    margin-top: 3rem;
+    font: 700 1.15rem/1.5 'Orbitron', sans-serif;
+    color: var(--text-primary);
+}
+
+.work-group + .projects-grid { margin-top: 1rem; }
+.projects-grid.paired { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project-header h3 { overflow-wrap: anywhere; }
+#fleet-monitoring { scroll-margin-top: 6rem; }
+
+.systems-lab {
+    margin-top: 2rem;
+    border-block: 1px solid var(--border-color-strong);
+    padding-block: 1rem;
+}
+
+.systems-lab summary {
+    cursor: pointer;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+@media (max-width: 767px) {
+    .projects-grid.paired { grid-template-columns: 1fr; }
+    .project-card { padding: 1.25rem; }
+    .footer-links { gap: .6rem 1rem; }
+}
+
+@media (max-width: 420px) {
+    .cta-buttons .btn { padding-inline: .8rem; }
 }

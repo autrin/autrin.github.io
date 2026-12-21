@@ -6,7 +6,7 @@
     <title>Autrin Hakimi — Software Systems Engineer</title>
     <meta
       name="description"
-      content="Autrin Hakimi — Software Systems Engineer in Phoenix, AZ. Python, full-stack, robotics, and AI/ML for semiconductor manufacturing."
+      content="Autrin Hakimi — Software Systems Engineer and HydroGAT co-author. Explore production robotics, Linux fleet monitoring, computer vision and distributed training."
     />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="companion.css" />
@@ -43,33 +43,30 @@
         <div class="container">
           <div class="hero-content">
             <h2 class="glitch" data-text="Autrin Hakimi">Autrin Hakimi</h2>
-            <p class="hero-subtitle">Software Systems Engineer at ASM</p>
+            <p class="hero-subtitle">Software Systems Engineer</p>
             <div class="hero-description">
               <p>
-                Full-stack software systems engineer working across Python, robotics, ML
-                pipelines, and application development for semiconductor
-                manufacturing. Co-author on distributed deep learning research
-                published at ACM SIGSPATIAL 2025.
+                I build software that runs robots, monitors Linux systems and
+                helps engineers inspect equipment. I lead projects
+                from architecture through field deployment. I also co-authored
+                HydroGAT, published at ACM SIGSPATIAL 2025.
               </p>
               <p class="hero-location">
-                Phoenix, AZ — open to remote and relocation
+                Chandler, AZ — open to remote and relocation
               </p>
             </div>
             <div class="cta-buttons">
               <a
                 class="btn btn-primary"
-                href="Autrin_Hakimi_Resume.pdf"
+                href="mailto:autrinhakimi@gmail.com?subject=Resume%20request"
               >
-                <i class="fas fa-file-pdf"></i>
-                Resume
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                Request Resume
               </a>
-              <button
-                class="btn btn-secondary"
-                onclick="scrollToSection('about')"
-              >
-                <i class="fas fa-info-circle"></i>
-                About Me
-              </button>
+              <a class="btn btn-secondary" href="#projects">
+                <i class="fas fa-code" aria-hidden="true"></i>
+                View Projects
+              </a>
             </div>
           </div>
           <div class="hero-visual autrin-studio">
@@ -98,120 +95,98 @@
       <section id="projects" class="projects-section">
         <div class="container">
           <h2 class="section-title">Projects</h2>
-          <p class="project-hint">Things I've built. My tiny colleague has opinions—tap him.</p>
+          <p class="project-hint">Tap Mini Autrin on a project for his take.</p>
           <div class="projects-grid">
-            <div class="project-card featured">
+            <div class="project-card featured" id="fleet-monitoring" data-note="Server down? I’ll hold your messages.">
               <div class="project-header">
-                <i class="fas fa-water"></i>
+                <i class="fas fa-server" aria-hidden="true"></i>
+                <h3>Fleet Monitoring System</h3>
+              </div>
+              <p>
+                <strong>What happens when the server goes offline?</strong> I
+                built a Python monitoring system with a dashboard and two agents across three Ubuntu VMs.
+                Reports survive agent restarts in SQLite and sync over mutual TLS
+                after recovery. I also tested a failed software update and
+                verified that both agents rolled back automatically.
+              </p>
+              <div class="project-links">
+                <a class="project-link" href="https://github.com/autrin/Fleet-Monitoring-System" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> View Code</a>
+                <a class="project-link" href="https://github.com/autrin/Fleet-Monitoring-System/blob/main/VALIDATION.md" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Test Results</a>
+              </div>
+            </div>
+            <div class="project-card featured" data-note="64 GPUs. Still only one mustache.">
+              <div class="project-header">
+                <i class="fas fa-water" aria-hidden="true"></i>
                 <h3>HydroGAT</h3>
               </div>
               <p>
-                <strong>Published at ACM SIGSPATIAL 2025.</strong>
-                Spatiotemporal model combining a Transformer temporal encoder
-                with dual GAT-GRU spatial branches over flow and catchment
-                edges, treating every land and river pixel as a graph node.
-                Distributed training across 64 NVIDIA A100 GPUs on NERSC
-                Perlmutter delivered 15× speedup. State-of-the-art performance
-                against five baselines (NSE: 0.97, KGE: 0.96).
+                <strong>From 6.3 hours to 25 minutes.</strong> I scaled PyTorch
+                training from 4 to 64 NVIDIA A100 GPUs on NERSC’s Perlmutter, a
+                15× speedup over 50 epochs. Our graph attention model predicts
+                floods hourly and achieved a Nash–Sutcliffe efficiency of 0.97. I
+                co-authored the paper published at ACM SIGSPATIAL 2025.
               </p>
               <div class="project-links">
-                <a
-                  href="https://github.com/swapp-lab/HydroGAT"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-link"
-                >
-                  <i class="fab fa-github"></i>
-                  View Code
-                </a>
-                <a
-                  href="https://dl.acm.org/doi/10.1145/3748636.3764172"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-link"
-                >
-                  <i class="fas fa-file-pdf"></i>
-                  Read Paper
-                </a>
+                <a class="project-link" href="https://github.com/swapp-lab/HydroGAT" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> View Code</a>
+                <a class="project-link" href="https://doi.org/10.1145/3748636.3764172" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Read Paper</a>
               </div>
             </div>
-            <div class="project-card">
+            <div class="project-card featured" data-note="My glasses are purely supervisory.">
               <div class="project-header">
-                <i class="fas fa-robot"></i>
-                <h3>Robotic measurement platform (sole owner)</h3>
-              </div>
-              <p>
-                <strong>At ASM</strong> <br>
-                Production application driving a robotic measurement fixture for
-                semiconductor components: robot motion, air-flow measurement,
-                camera inspection, and a full operator HMI. Owned end to end -
-                measurement algorithms, safety and recovery flows, SQLite data
-                layer, automated validation (140+ tests), and Windows installer
-                deployment to international manufacturing sites.
-              </p>
-            </div>
-            <div class="project-card">
-              <div class="project-header">
-                <i class="fas fa-robot"></i>
-                <h3>ML-driven parts matching (sole owner)</h3>
-              </div>
-              <p>
-                <strong>At ASM</strong> <br>
-                Full-stack system linking component measurement data with
-                equipment data: JavaScript/HTML/CSS frontend, Python services,
-                AI/ML similarity and quality-estimation models. Saves engineers
-                hours of manual lookup and lays the data foundation for
-                equipment-aware analytics.
-              </p>
-            </div>
-            <div class="project-card">
-              <div class="project-header">
-                <i class="fas fa-robot"></i>
-                <h3>
-                  Robot operator application (primary frontend, backend
-                  contributor)
-                </h3>
-              </div>
-              <p>
-                <strong>At ASM</strong> <br>
-                Operator-facing control software shipping with a seven-figure
-                robotics product: touchscreen workflows, threading so robot
-                motion and live camera feeds never freeze the UI, recovery and
-                safety handling, packaged field deployment. UI rebuild
-                contributed to a quarterly team award.
-              </p>
-            </div>
-            <div class="project-card">
-              <div class="project-header">
-                <i class="fas fa-magnifying-glass"></i>
+                <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
                 <h3>Defect Sense</h3>
               </div>
               <p>
-                Industrial visual inspection built with PatchCore, Anomalib, and FastAPI. Detects anomalies and highlights suspect regions, with optional local Qwen3-VL reports through Ollama that cannot override detector decisions. On a 63-image MVTec AD bottle evaluation with separate training and calibration sets, detected all 48 defects with no false alarms across 15 clean images, averaging 0.30 seconds per image on an RTX 4070 Laptop GPU. Features schema-constrained VLM output, taxonomy validation, fail-safe parsing, and a reproducible evaluation harness for detection, localization, and inference cost. Includes an interactive inspection console and 145 accelerator-independent tests. Current focus: sharper localization and validation across more product categories.
+                <strong>48 defects detected, zero false alarms</strong> on 63
+                held-out MVTec AD bottle images. I built a FastAPI inspection tool
+                that uses PatchCore to flag defects and show their locations on a
+                heatmap. Inference averaged 0.30 seconds per image on an RTX 4070
+                Laptop GPU. An optional vision model writes inspection reports.
               </p>
               <div class="project-links">
-                <a
-                  href="https://github.com/autrin/defect-sense"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-link"
-                >
-                  <i class="fab fa-github"></i>
-                  View Code
-                </a>
+                <a class="project-link" href="https://github.com/autrin/defect-sense" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> View Code</a>
               </div>
             </div>
-            <div class="project-card">
+          </div>
+          <h3 class="work-group">Production engineering</h3>
+          <div class="projects-grid paired">
+            <div class="project-card" data-note="Getting hardware and software to agree is a full-time job.">
+              <div class="project-header">
+                <i class="fas fa-robot" aria-hidden="true"></i>
+                <h3>Robotics and reliability</h3>
+              </div>
+              <p>
+                I build operator interfaces and control software for production
+                robots. I design for the moments when things go wrong, from a
+                dropped connection to an interrupted motion. I also build
+                automated tests that engineers can run without physical hardware.
+              </p>
+            </div>
+            <div class="project-card" data-note="No Wi-Fi? No problem.">
+              <div class="project-header">
+                <i class="fas fa-code" aria-hidden="true"></i>
+                <h3>Full-stack development</h3>
+              </div>
+              <p>
+                I take applications from requirements through architecture,
+                implementation and field support. My work spans offline tablet
+                software, machine learning applications and REST APIs. I use
+                React, TypeScript, C#/.NET, Python and SQL across the stack.
+              </p>
+            </div>
+          </div>
+          <h3 class="work-group">Robotics, algorithms and apps</h3>
+          <div class="projects-grid">
+            <div class="project-card" data-note="My poker face needs work.">
               <div class="project-header">
                 <i class="fas fa-robot"></i>
                 <h3>Robotic Chess Player</h3>
               </div>
               <p>
-                Autonomous robotic system using a UR10e arm with computer vision
-                and the Stockfish chess engine. Built the perception pipeline
-                (AprilTag detection, board state estimation), the motion planner
-                with safe approach patterns, and adaptive difficulty driven by
-                engine depth.
+                I co-developed a robot that plays on a physical chessboard. OpenCV
+                and AprilTags track the board, Stockfish selects a move, and ROS
+                and MoveIt guide a UR10e arm and Robotiq gripper to move the
+                pieces.
               </p>
               <div class="project-links">
                 <a
@@ -226,7 +201,59 @@
               </div>
             </div>
 
-            <div class="project-card" id="dictator-poof">
+            <div class="project-card" data-note="Eight tiles. One empty square. Plenty of wrong turns.">
+              <div class="project-header">
+                <i class="fas fa-puzzle-piece" aria-hidden="true"></i>
+                <h3>8-Puzzle Solver</h3>
+              </div>
+              <p>
+                I achieved a <strong>60× speedup</strong> on batches of 100
+                puzzles by parallelizing the solver with Python multiprocessing. I
+                implemented breadth-first search, iterative deepening and A* with
+                Manhattan distance and linear conflict heuristics.
+              </p>
+              <div class="project-links">
+                <a class="project-link" href="https://github.com/autrin/8-puzzle" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> View Code</a>
+              </div>
+            </div>
+            <div class="project-card" data-note="Campus life, now with fewer browser tabs.">
+              <div class="project-header">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>ISU Pulse</h3>
+              </div>
+              <p>
+                I built Android screens and session management for a campus
+                scheduling and messaging app at Iowa State. I connected the Java
+                client to REST APIs with Volley and used WebSockets for real-time
+                updates.
+              </p>
+              <div class="project-links">
+                <a
+                  href="https://github.com/autrin/ISU_Pulse"
+                  target="_blank"
+                  rel="noopener"
+                  class="project-link"
+                >
+                  <i class="fab fa-github"></i>
+                  View Code
+                </a>
+              </div>
+            </div>
+
+          </div>
+          <h3 class="work-group">On my workbench</h3>
+          <div class="projects-grid paired">
+            <div class="project-card" data-note="First stop, the workbench." id="autonomy-stack">
+              <div class="project-header"><i class="fas fa-car" aria-hidden="true"></i><h3>Autonomy Stack</h3></div>
+              <span class="project-status">In progress · Python / robotics</span>
+              <p>A small autonomous car project built on an RC chassis. The planned stack connects perception, localization, planning, and control on a Raspberry Pi, with lane following and obstacle avoidance as development goals. Designed around modular interfaces, recorded-data replay, automated tests, and a safety layer between control commands and the hardware.</p>
+              <div class="hardware-gallery" aria-label="Autonomy Stack hardware photos">
+                <figure><button type="button" class="photo-open" data-gallery="autonomy" data-caption="Autonomy Stack — electronics bench" aria-label="Enlarge Autonomy Stack electronics"><img src="assets/autonomy-hardware-1.jpg" alt="Raspberry Pi, PWM driver, servo, multimeter, and wiring on a workbench." loading="lazy" width="900" height="1600" /></button><figcaption>Electronics bench</figcaption></figure>
+                <figure><button type="button" class="photo-open" data-gallery="autonomy" data-caption="Autonomy Stack — RC chassis and components" aria-label="Enlarge Autonomy Stack chassis"><img src="assets/autonomy-hardware-2.jpg" alt="RC car chassis, Raspberry Pi, electronics, and laptop laid out for the project." loading="lazy" width="1010" height="1600" /></button><figcaption>RC chassis + components</figcaption></figure>
+              </div>
+              <div class="project-links"><a class="project-link" href="https://github.com/autrin/autonomy-stack" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> View Code</a></div>
+            </div>
+            <div class="project-card" data-note="A whole neighborhood. You should see the electricity bill." id="dictator-poof">
               <div class="project-header">
                 <i class="fas fa-gamepad" aria-hidden="true"></i>
                 <h3>Dictator Poof!</h3>
@@ -239,15 +266,11 @@
                 decoding="async"
               />
               <p>
-                <strong>In development · Godot 4 / GDScript</strong><br>
-                Open-source first-person resistance game set in a fictional
-                Iranian neighborhood, exploring freedom and everyday life under
-                authoritarian rule. Restore power to the street while evading
-                or fighting patrols, then join friends in the illuminated
-                courtyard. Built with procedural 3D environments, A* patrol
-                pathfinding, raycast combat, mission-driven lighting, and
-                English/Persian localization with right-to-left text support.
-                Includes automated integration checks for core gameplay.
+                <strong>In development · Godot 4 / GDScript</strong><br>A
+                first-person game about family and resistance in Iran. The opening
+                follows a family through Nowruz. I built a 3D neighborhood, A*
+                patrol pathfinding and English and Persian dialogue with
+                right-to-left text support.
               </p>
               <div class="project-links">
                 <a
@@ -262,17 +285,19 @@
               </div>
             </div>
 
-            <div class="project-card">
+          </div>
+          <details class="systems-lab">
+            <summary>More experiments in operating systems and networking</summary>
+            <div class="projects-grid">
+            <div class="project-card" data-note="Everybody gets a turn. The scheduler insists.">
               <div class="project-header">
                 <i class="fas fa-microchip"></i>
-                <h3>xv6-RISC-V Schedulers</h3>
+                <h3>xv6 scheduling</h3>
               </div>
               <p>
-                Implemented queue-based Round-Robin and Stride schedulers in the
-                xv6 operating system on RISC-V. Worked through context
-                switching, spin locks, and process synchronization, with tests
-                written first to validate correctness against the existing
-                kernel.
+                I explored round-robin and stride scheduling in xv6 on RISC-V,
+                added system calls and per-process runtime tracking, and wrote
+                tests to compare how processes share CPU time.
               </p>
               <div class="project-links">
                 <a
@@ -287,31 +312,7 @@
               </div>
             </div>
 
-            <div class="project-card">
-              <div class="project-header">
-                <i class="fas fa-lock"></i>
-                <h3>Multi-Threaded Encryptor</h3>
-              </div>
-              <p>
-                Concurrent encryption pipeline in C using pthreads, POSIX
-                semaphores, mutexes, and condition variables. Five parallel
-                stages communicate through bounded buffers, with careful
-                attention to deadlock avoidance and throughput under contention.
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://github.com/autrin/multi-threaded-text-file-encryptor"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-link"
-                >
-                  <i class="fab fa-github"></i>
-                  View Code
-                </a>
-              </div>
-            </div>
-
-            <div class="project-card">
+            <div class="project-card" data-note="Lost a packet? We can go back.">
               <div class="project-header">
                 <i class="fas fa-network-wired"></i>
                 <h3>Go-Back-N ARQ</h3>
@@ -335,31 +336,7 @@
               </div>
             </div>
 
-            <div class="project-card">
-              <div class="project-header">
-                <i class="fas fa-mobile-alt"></i>
-                <h3>ISU Pulse</h3>
-              </div>
-              <p>
-                Android application for Iowa State students and faculty.
-                Features class schedules, real-time chat, an AI-powered Q&amp;A
-                assistant, weather, and a friend-suggestion system. Built
-                end-to-end including the backend service and database design.
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://github.com/autrin/ISU_Pulse"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-link"
-                >
-                  <i class="fab fa-github"></i>
-                  View Code
-                </a>
-              </div>
-            </div>
-
-            <div class="project-card">
+            <div class="project-card" data-note="Making connections. Literally.">
               <div class="project-header">
                 <i class="fas fa-project-diagram"></i>
                 <h3>Decentralized Web Lab</h3>
@@ -382,17 +359,8 @@
                 </a>
               </div>
             </div>
-            <div class="project-card" id="autonomy-stack">
-              <div class="project-header"><i class="fas fa-car" aria-hidden="true"></i><h3>Autonomy Stack</h3></div>
-              <span class="project-status">In progress · Python / robotics</span>
-              <p>A small autonomous car project built on an RC chassis. The planned stack connects perception, localization, planning, and control on a Raspberry Pi, with lane following and obstacle avoidance as development goals. Designed around modular interfaces, recorded-data replay, automated tests, and a safety layer between control commands and the hardware.</p>
-              <div class="hardware-gallery" aria-label="Autonomy Stack hardware photos">
-                <figure><button type="button" class="photo-open" data-gallery="autonomy" data-caption="Autonomy Stack — electronics bench" aria-label="Enlarge Autonomy Stack electronics"><img src="assets/autonomy-hardware-1.jpg" alt="Raspberry Pi, PWM driver, servo, multimeter, and wiring on a workbench." loading="lazy" width="900" height="1600" /></button><figcaption>Electronics bench</figcaption></figure>
-                <figure><button type="button" class="photo-open" data-gallery="autonomy" data-caption="Autonomy Stack — RC chassis and components" aria-label="Enlarge Autonomy Stack chassis"><img src="assets/autonomy-hardware-2.jpg" alt="RC car chassis, Raspberry Pi, electronics, and laptop laid out for the project." loading="lazy" width="1010" height="1600" /></button><figcaption>RC chassis + components</figcaption></figure>
-              </div>
-              <div class="project-links"><a class="project-link" href="https://github.com/autrin/autonomy-stack" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> View Code</a></div>
             </div>
-          </div>
+          </details>
         </div>
       </section>
 
@@ -403,25 +371,23 @@
             <figure class="meetup-note"><button type="button" class="photo-open" data-caption="Talking with engineers at a San Francisco tech meetup" aria-label="Enlarge San Francisco meetup photo"><img src="assets/san-francisco-meetup.jpg" alt="Autrin gesturing while explaining something to fellow engineers at a tech meetup." width="1600" height="1067" loading="lazy" /></button><figcaption>Talking with fellow engineers at a tech meetup in San Francisco.</figcaption></figure>
             <div class="about-text">
               <p>
-                I'm Autrin, a Software Systems Engineer at ASM in Phoenix, where I build
-                inspection tooling, robotics workflow platforms, and internal
-                applications across backend and frontend. My day-to-day spans
-                Python and Flask services, Tkinter and JavaScript interfaces,
-                SQL data layers, and ML-driven inspection.
+                I like the part of engineering where the software meets the
+                real world. A camera feed has to stay responsive while a robot
+                moves. A field engineer needs a checklist without a network.
+                Those constraints shape how I design software.
               </p>
               <p>
-                Before that, I co-authored HydroGAT, a distributed deep learning
-                system for flood prediction trained across 64 A100 GPUs on
-                NERSC's Perlmutter supercomputer, presented at ACM SIGSPATIAL
-                2025.
+                I work directly with engineers to define requirements,
+                make architecture decisions and support releases at international
+                sites. I mentor engineers on software integration, interview
+                senior candidates and introduced Git workflows and GitLab CI
+                runners to the team.
               </p>
               <p>
-                What I enjoy: getting hardware and software to cooperate,
-                designing systems that hold up under real load, and the moment a
-                complex pipeline finally works end-to-end. I'm looking for roles
-                in robotics, distributed systems, applied ML, or full-stack
-                software — anywhere the work touches real systems and the bar is
-                correctness, not just velocity.
+                I graduated magna cum laude in computer science from Iowa State.
+                My earlier work spans construction software and predictive
+                modeling for energy use. I’m especially interested in distributed
+                systems, robotics, applied ML and full-stack engineering.
               </p>
             </div>
             <div class="philosophy-grid">

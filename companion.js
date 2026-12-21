@@ -26,20 +26,6 @@
     'I was told this was a remote position. I am now 120 pixels tall.',
     'Thanks for stopping by my small corner of the internet.'
   ];
-  const projectNotes = [
-    '64 GPUs. Still only one mustache.',
-    'Getting hardware and software to agree. A full-time occupation.',
-    'Finding the right part. My glasses are purely supervisory.',
-    'One more pipeline. One less manual step.',
-    'Spotting defects. My glasses are purely supervisory.',
-    'A robot that plays chess. My poker face needs work.',
-    'A whole neighborhood. You should see the electricity bill.',
-    'Everybody gets a turn. The scheduler insists.',
-    'Five threads. No room for tangled curls.',
-    'Lost a packet? We can go back.',
-    'Campus life, now with fewer browser tabs.',
-    'Making connections. Literally.'
-  ];
   function say(message) {
     $('#hero-speech').textContent = message;
     $('#companion-speech').textContent = message;
@@ -155,7 +141,7 @@
     actor.setAttribute('aria-expanded', 'false');
     const note = document.createElement('p');
     note.className = 'project-aside'; note.id = `autrin-note-${index}`; note.hidden = true;
-    note.textContent = projectNotes[index] || 'A little curiosity turned into a project.';
+    note.textContent = card.dataset.note || 'A little curiosity turned into a project.';
     actor.setAttribute('aria-controls', note.id);
     card.querySelector('.project-header').after(note); card.append(actor);
     let timer;
